@@ -1,4 +1,5 @@
 require("./instrument.js");
+require('dotenv').config();
 
 const email = require("@sendgrid/mail");
 const Sentry = require("@sentry/node");
@@ -7,7 +8,7 @@ const routes = require("./src/routes/routes.route");
 const cors = require("cors");
 const juice = require('juice')
 
-email.setApiKey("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");
+email.setApiKey(process.env.SENDGRID_API_KEY);
 const app = express();
 const port = 3000;
 
