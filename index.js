@@ -30,173 +30,134 @@ app.get("/send-email", async (req, res) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confirmação de Ordem de Serviço</title>
+    <title>Confirmação de Aluguel</title>
     <style>
-        * {
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
         }
-        
-        body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
-        }
-        
         .container {
             max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 12px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
-        
         .header {
-            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
-            color: white;
+            background-color: #2ecc71;
+            color: #ffffff;
             padding: 25px;
             text-align: center;
         }
-        
-        .header h1 {
+        .logo {
             font-size: 24px;
+            font-weight: bold;
             margin-bottom: 10px;
         }
-        
         .content {
             padding: 30px;
         }
-        
-        .success-message {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        
-        .success-icon {
-            color: #28a745;
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-        
-        .info-box {
-            background: #f8f9fa;
-            border-left: 4px solid #4b6cb7;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 4px;
-        }
-        
-        .info-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .info-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-        
-        .label {
-            font-weight: 600;
-            color: #555;
-        }
-        
         .footer {
-            background: #f1f5f9;
+            background-color: #f1f9f5;
             padding: 20px;
             text-align: center;
-            font-size: 14px;
-            color: #666;
+            font-size: 12px;
+            color: #666666;
         }
-        
-        .button {
-            display: inline-block;
-            background: #4b6cb7;
-            color: white;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 4px;
-            margin-top: 15px;
-            font-weight: 600;
-            transition: background 0.3s;
+        .confirmation-badge {
+            background-color: #f1f9f5;
+            border: 2px dashed #2ecc71;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
         }
-        
-        .button:hover {
-            background: #3a559d;
+        .divider {
+            border-top: 1px solid #eeeeee;
+            margin: 25px 0;
         }
-        
-        @media (max-width: 600px) {
+        .info-item {
+            margin-bottom: 12px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .contact-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+        @media only screen and (max-width: 600px) {
             .container {
-                border-radius: 0;
+                width: 95%;
+                margin: 10px auto;
             }
-            
             .content {
                 padding: 20px;
-            }
-            
-            .info-item {
-                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Ordem de Serviço Criada com Sucesso!</h1>
-            <p>Sua solicitação foi registrada em nosso sistema</p>
-        </div>
-        
-        <div class="content">
-            <div class="success-message">
-                <div class="success-icon">✓</div>
-                <h2>Sua ordem de serviço foi criada com sucesso!</h2>
-                <p>Em breve entraremos em contato para dar andamento ao seu serviço.</p>
+    <center>
+        <div class="container">
+            <!-- Cabeçalho -->
+            <div class="header">
+                <div class="logo">RentalCar Aluguel</div>
+                <h1>Reserva Confirmada!</h1>
             </div>
             
-            <div class="info-box">
-                <h3>Resumo da Ordem de Serviço</h3>
+            <!-- Conteúdo -->
+            <div class="content">
+                <p>Olá <strong>Carlos Silva</strong>,</p>
+                
+                <p>Sua reserva foi confirmada com sucesso. Agradecemos por escolher nossos serviços!</p>
+                
+                <div class="confirmation-badge">
+                    <h2 style="margin-top: 0; color: #27ae60;">✅ Reserva Confirmada</h2>
+                    <p>Nº da reserva: <strong>MC-4892-65</strong></p>
+                </div>
+                
+                <h3 style="color: #27ae60;">Resumo da Reserva</h3>
                 
                 <div class="info-item">
-                    <span class="label">Número da OS:</span>
-                    <span class="value">#202300789</span>
+                    <span class="info-label">Veículo:</span> Volkswagen Polo Comfortline
                 </div>
                 
                 <div class="info-item">
-                    <span class="label">Data de Criação:</span>
-                    <span class="value">25/05/2023 - 14:30</span>
+                    <span class="info-label">Período:</span> 15/08/2023 às 14:00 até 18/08/2023 às 14:00
                 </div>
                 
                 <div class="info-item">
-                    <span class="label">Tipo de Serviço:</span>
-                    <span class="value">Manutenção Preventiva</span>
+                    <span class="info-label">Local de Retirada:</span> Aeroporto de Congonhas - São Paulo, SP
                 </div>
                 
-                <div class="info-item">
-                    <span class="label">Status:</span>
-                    <span class="value" style="color: #4b6cb7; font-weight: 600;">Aguardando aprovação</span>
+                <div class="divider"></div>
+                
+                <div class="contact-info">
+                    <h3 style="color: #27ae60; margin-top: 0;">Precisa de ajuda?</h3>
+                    <p>Estamos à disposição pelo WhatsApp: <strong>(11) 98765-4321</strong></p>
+                    <p>Ou pelo e-mail: <strong>contato@mobicar.com.br</strong></p>
                 </div>
+                
+                <p>Atenciosamente,<br>
+                <strong>Equipe MobiCar</strong></p>
             </div>
             
-            <div style="text-align: center;">
-                <p>Você receberá atualizações por e-mail sobre o andamento do serviço.</p>
-                <a href="#" class="button">Acompanhar Ordem de Serviço</a>
+            <!-- Rodapé -->
+            <div class="footer">
+                <p>© 2023 MobiCar Aluguel de Veículos. Todos os direitos reservados.</p>
+                <p>Você está recebendo este e-mail porque realizou uma reserva em nossa plataforma.</p>
             </div>
         </div>
-        
-        <div class="footer">
-            <p>Em caso de dúvidas, entre em contato conosco: contato@empresa.com | (11) 3456-7890</p>
-            <p>© 2023 Nome da Empresa - Todos os direitos reservados</p>
-        </div>
-    </div>
+    </center>
 </body>
 </html>`),
   };
