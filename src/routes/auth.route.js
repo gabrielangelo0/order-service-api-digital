@@ -61,7 +61,6 @@ router.post("/auth/register", async (req, res) => {
   } catch (error) {
     console.error(error)
     res.status(500).json({ error: error });
-    throw new Error(error);
   }
 });
 
